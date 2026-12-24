@@ -1,0 +1,6 @@
+*.blend1
+.claude/
+node_modules/
+# contiennent des chemins locaux ; régénérables par build_sax.py
+*.blend
+blender/rendus/
