@@ -1,5 +1,5 @@
 const KEY = 'premier-souffle-v1';
-const fresh = () => ({ xp: 0, days: {}, lessons: {}, songs: {}, notes: {}, settings: { latin: true, goal: 30, unlock: false } });
+const fresh = () => ({ xp: 0, days: {}, lessons: {}, songs: {}, notes: {}, settings: { latin: true, unlock: false } });
 const num = (v, d = 0) => Number.isFinite(v) ? v : d;
 function clean(o) {
   const f = fresh(); if (!o || typeof o !== 'object') return f;
@@ -7,7 +7,7 @@ function clean(o) {
   for (const [k, v] of Object.entries(o.lessons || {})) f.lessons[k] = { stars: Math.min(3, num(v?.stars, 1)) };
   for (const [k, v] of Object.entries(o.songs || {})) f.songs[k] = { best: num(v?.best), done: !!v?.done };
   for (const [k, v] of Object.entries(o.notes || {})) f.notes[k] = { ok: num(v?.ok), ko: num(v?.ko) };
-  const s = o.settings || {}; f.settings = { latin: s.latin !== false, goal: [15, 30, 60].includes(s.goal) ? s.goal : 30, unlock: !!s.unlock }; return f;
+  const s = o.settings || {}; f.settings = { latin: s.latin !== false, unlock: !!s.unlock }; return f;
 }
 let data; try { data = clean(JSON.parse(localStorage.getItem(KEY))); } catch { data = fresh(); }
 export const store = () => data;

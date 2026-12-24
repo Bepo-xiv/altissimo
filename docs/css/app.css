@@ -16,13 +16,14 @@ h1{font-size:2rem;line-height:1.15;letter-spacing:-.01em}h2{font-size:1.35rem;li
 .prog{height:14px;border-radius:9px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;border-radius:9px;background:var(--gold);transition:width .4s}
 input[type=range]{width:100%;accent-color:var(--go);height:36px}
 /* parcours */
-.top{display:flex;gap:22px;align-items:center;max-width:760px;margin:0 auto 20px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:7px;color:var(--mute)}.chip strong{color:var(--ink);font-size:1.15rem}.gold{stroke:var(--gold);fill:var(--gold)}.goal{flex:1;min-width:200px;font-size:.9rem;color:var(--mute)}
+.top{display:flex;gap:22px;align-items:center;max-width:760px;margin:0 auto 20px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:7px;color:var(--mute)}.chip strong{color:var(--ink);font-size:1.15rem}.gold{stroke:var(--gold);fill:var(--gold)}
 .review{display:flex;gap:14px;align-items:center;text-align:left;width:100%;max-width:760px;margin:0 auto 20px;padding:16px 20px;border-radius:20px;background:#fff4d8}.review span{display:block;color:#6a5419;font-size:.94rem}
 .unit{max-width:760px;margin:0 auto 34px}.unit>header{background:var(--u);color:#fff;border-radius:22px;padding:18px 24px}.unit>header span{font-weight:700;font-size:.9rem}.unit>header h2{font-size:1.5rem}
 .nodes{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0}.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:230px;transform:translateX(calc(var(--x)*clamp(26px,6vw,66px)))}
 .disc{width:78px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#8696a6;box-shadow:0 7px 0 var(--line)}.disc .ic{width:34px;height:34px}.node.open .disc{background:var(--u);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--u) 70%,#000)}.node.done .disc{background:var(--gold);color:#4a3300;box-shadow:0 7px 0 #b97f05}.node:active .disc{transform:translateY(5px);box-shadow:none}
 .nm{margin-top:9px;font-weight:700;font-size:.96rem;line-height:1.2}.locked .nm{color:var(--mute)}.st{display:flex}.st .ic{width:17px;height:17px;stroke:none;fill:var(--line)}.ic.lit{fill:var(--gold)!important}
-.now .disc{outline:5px solid color-mix(in srgb,var(--u) 28%,#fff);outline-offset:5px}
+/* L'anneau entoure le bouton et son ombre (7px en bas) pour paraître centré. */
+.now .disc{position:relative}.now .disc::after{content:'';position:absolute;inset:-10px -10px -17px;border:5px solid color-mix(in srgb,var(--u) 28%,#fff);border-radius:50%;pointer-events:none}.now .nm{margin-top:19px}.now:active .disc::after{transform:translateY(-5px)}
 /* saxophone */
 .saxpanel{display:flex;gap:14px;min-height:0;min-width:0;width:100%;height:100%}.saxbox{position:relative;flex:1;min-width:0;border-radius:24px;background:linear-gradient(#e6eef4,#f6f9fb);overflow:hidden}.sax3d{position:absolute;inset:0}.sax-canvas{width:100%;height:100%;display:block;touch-action:none}.nogl{padding:24px;color:var(--mute)}
 .views{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;pointer-events:none}.views button{pointer-events:auto;min-height:40px;padding:5px 13px;border-radius:12px;background:#fffffff0;font-weight:700;font-size:.88rem;color:var(--mute)}.views button.on{background:var(--ink);color:#fff}

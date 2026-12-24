@@ -3,7 +3,7 @@ import { staff, diagram, s, glyph } from './draw.js';
 import { midi, Label, label, fingering, matches, explain, FINGERINGS } from './music.js';
 import { sax, viewFor } from './sax3d.js';
 import { playNote, chime, click, mic, audio, now } from './audio.js';
-import { store, save, addXp, mark, today, streak } from './store.js';
+import { store, save, addXp, mark, streak } from './store.js';
 
 const PRAISE = ['Bien joué !', 'Exact !', 'Parfait !', 'Bravo !'];
 
@@ -146,7 +146,7 @@ export function runLesson(lesson, onEnd) {
   function finish() {
     mic.stop(); const stars = errors === 0 ? 3 : errors < 3 ? 2 : 1, xp = 10 + (stars - 1) * 3, before = store().lessons[lesson.id]?.stars || 0;
     if (lesson.id !== 'revision') { store().lessons[lesson.id] = { stars: Math.max(stars, before) }; save(); } addXp(xp);
-    one(h('div.finish', h('div.stars', { role: 'img', 'aria-label': `${stars} étoiles sur 3` }, [1, 2, 3].map(i => icon('star', i <= stars ? 'lit' : ''))), h('h2', 'Leçon terminée'), h('p.lead', errors ? `${errors} erreur${errors > 1 ? 's' : ''}, toutes corrigées.` : 'Sans aucune erreur.'), h('div.row.stats', h('div', h('strong', `+${xp}`), 'points'), h('div', h('strong', `${today()}/${store().settings.goal}`), 'objectif du jour'), h('div', h('strong', streak()), streak() > 1 ? 'jours de suite' : 'jour'))));
+    one(h('div.finish', h('div.stars', { role: 'img', 'aria-label': `${stars} étoiles sur 3` }, [1, 2, 3].map(i => icon('star', i <= stars ? 'lit' : ''))), h('h2', 'Leçon terminée'), h('p.lead', errors ? `${errors} erreur${errors > 1 ? 's' : ''}, toutes corrigées.` : 'Sans aucune erreur.'), h('div.row.stats', h('div', h('strong', `+${xp}`), 'points'), h('div', h('strong', streak()), streak() > 1 ? 'jours de suite' : 'jour'))));
     footer(btn('Retour au parcours', 'go', () => { close(); onEnd?.(true); })); chime(true);
   }
   render();
