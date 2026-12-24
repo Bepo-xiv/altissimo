@@ -1,5 +1,5 @@
 // Hors ligne : tout est mis en cache à l'installation. Changer VERSION à chaque publication.
-const VERSION = 'ps-1';
+const VERSION = 'ps-2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'assets/saxophone.glb', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png',
   ...['main', 'ui', 'music', 'pitch', 'audio', 'sax3d', 'draw', 'store', 'songs', 'lessons', 'lesson', 'player', 'tools'].map(f => `js/${f}.js`),
   'vendor/three.module.js', 'vendor/three.core.js', 'vendor/loaders/GLTFLoader.js', 'vendor/controls/OrbitControls.js', 'vendor/environments/RoomEnvironment.js', 'vendor/utils/BufferGeometryUtils.js', 'vendor/utils/SkeletonUtils.js'];

@@ -34,18 +34,21 @@ function pathView(root) {
 }
 
 function saxView(root) {
-  let voice = null, tm;
+  let voice = null, tm, count = 0;
   const name = h('strong.bignote'), info = h('p.small', { role: 'status' }), st = h('div'), alts = h('div.alts'), strip = h('div.strip', { role: 'group', 'aria-label': 'Choisir une note' });
-  const p = saxPanel({ onChange: k => { update(k, true); } });
+  const p = saxPanel({ onChange: k => { const released = k.length <= count; update(k, true, released); } });
   const blow = btn('Souffler', 'go', () => {}), stop = () => { voice?.stop(); voice = null; blow.classList.remove('held'); };
   blow.addEventListener('pointerdown', e => { e.preventDefault(); try { blow.setPointerCapture(e.pointerId); } catch { /* pointeur synthétique */ } clearTimeout(tm); stop(); voice = startNote(resolve(p.keys).midi); blow.classList.add('held'); });
   for (const t of ['pointerup', 'pointercancel']) blow.addEventListener(t, stop); blow.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') playNote(resolve(p.keys).midi, 1); });
-  function update(k, play) {
-    const r = resolve(k), m = r.midi; name.textContent = Label(m); st.replaceChildren(staff(m));
+  function update(k, play, released) {
+    count = k.length; const r = resolve(k), m = r.midi; name.textContent = Label(m); st.replaceChildren(staff(m));
     info.textContent = `Registre ${register(m)}. Son réel : ${label(m + TRANSPOSE)}, ${Math.round(soundingFreq(m))} Hz.` + (r.standard ? '' : ' Combinaison non standard : hauteur estimée.');
     strip.querySelectorAll('button').forEach(b => { const on = +b.dataset.m === m; b.setAttribute('aria-pressed', on); if (on && strip.isConnected) strip.scrollTo({ left: b.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + 26, behavior: 'smooth' }); });
     const l = FINGERINGS[m]; alts.replaceChildren(...(l.length > 1 ? [h('div.seg', l.map((f, i) => h('button', { type: 'button', class: sameKeys(f.keys, k) ? 'on' : '', onclick: () => choose(m, i) }, i ? `Variante ${i}` : 'Conseillé'))), h('p.small', l.find(f => sameKeys(f.keys, k))?.tip || '')] : []));
-    if (!play) return; const held = blow.classList.contains('held'); clearTimeout(tm); if (held) { voice?.stop(); voice = startNote(m); } else { voice?.stop(); voice = startNote(m); tm = setTimeout(stop, 900); }
+    if (!play) return; const held = blow.classList.contains('held'); clearTimeout(tm);
+    // Relâcher vers le do dièse à vide (avec ou sans clé d'octave) : silence, sauf si l'on souffle.
+    if (released && !held && (m === 73 || m === 85)) return stop();
+    voice?.stop(); voice = startNote(m); if (!held) tm = setTimeout(stop, 900);
   }
   function choose(m, i = 0) { const k = FINGERINGS[m][i].keys; p.set(k, []); p.view(viewFor(k)); update(k, true); }
   for (let m = LOW; m <= HIGH; m++) strip.append(h('button', { type: 'button', 'data-m': m, class: spell(m).length > 2 ? 'alt' : '', onclick: () => choose(m) }, label(m)));
