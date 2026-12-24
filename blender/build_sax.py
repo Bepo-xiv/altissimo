@@ -9,7 +9,7 @@ propriétés le vecteur de déplacement (repère glTF, Y en haut) lorsque la cl�
 import bpy, math, os, sys
 from mathutils import Vector as V
 
-OUT = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else os.getcwd()
+OUT = os.path.abspath(sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else os.getcwd())   # Blender résout mal les chemins relatifs
 S = 0.1
 bpy.ops.wm.read_factory_settings(use_empty=True)
 rad = math.radians
@@ -367,15 +367,20 @@ if "--rendus" in sys.argv:
 if "--icones" in sys.argv:
     import numpy as np
     area((-2, -12, 3), 1500, 6, (1, .95, .85)); sc.view_settings.view_transform = "Standard"; bg.inputs[1].default_value = 1.0
+    area((-7, 6, 9), 1800, 3); area((7, 6, 5), 1200, 3)   # contre-jour : détache le bec noir du fond noir
+    cam.data.lens = 58
     cam.location = (0.6, -14.6, 3.6); q = (V((0.0, 0, 3.05)) - V(cam.location)).to_track_quat("-Z", "Y")
     from mathutils import Quaternion
     cam.rotation_euler = (q @ Quaternion((0, 0, 1), rad(32))).to_euler()
-    sc.render.resolution_x = sc.render.resolution_y = 512; sc.render.film_transparent = True
+    sc.render.resolution_x = sc.render.resolution_y = N = 1024; sc.render.film_transparent = True
     sc.render.filepath = os.path.join(OUT, "blender", "rendus", "icone.png"); bpy.ops.render.render(write_still=True)
-    im = bpy.data.images.load(os.path.join(OUT, "blender", "rendus", "icone.png")); im.scale(512, 512)
-    a = np.array(im.pixels[:]).reshape(512, 512, 4); bgc = np.array([0.043, 0.478, 0.459])
-    a[..., :3] = a[..., :3] * a[..., 3:] + bgc * (1 - a[..., 3:]); a[..., 3] = 1
-    im.pixels = a.ravel().tolist(); im.update()
+    im = bpy.data.images.load(os.path.join(OUT, "blender", "rendus", "icone.png"))
+    a = np.array(im.pixels[:]).reshape(N, N, 4); a[..., :3] *= a[..., 3:]
+    # Recadrage : la boîte englobante du saxophone est centrée et occupe 80 % du côté, sur fond noir.
+    ys, xs = np.where(a[..., 3] > 0.1); cy, cx = (ys.min() + ys.max()) // 2, (xs.min() + xs.max()) // 2
+    half = int(max(np.ptp(ys), np.ptp(xs)) / 0.80 / 2); a = np.pad(a, ((half, half), (half, half), (0, 0)))[cy:cy + 2 * half, cx:cx + 2 * half]
+    a[..., 3] = 1
+    im = bpy.data.images.new("Icone", 2 * half, 2 * half); im.pixels = a.astype(np.float32).ravel().tolist(); im.update()
     for px in (512, 192, 180):
         im.scale(px, px); im.filepath_raw = os.path.join(OUT, "docs", "assets", f"icon-{px}.png"); im.file_format = "PNG"; im.save()
 print("OK")

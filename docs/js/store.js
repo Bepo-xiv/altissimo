@@ -1,3 +1,4 @@
+// Clé d'origine conservée malgré le changement de nom : la modifier effacerait la progression.
 const KEY = 'premier-souffle-v1';
 const fresh = () => ({ xp: 0, days: {}, lessons: {}, songs: {}, notes: {}, settings: { latin: true, unlock: false } });
 const num = (v, d = 0) => Number.isFinite(v) ? v : d;

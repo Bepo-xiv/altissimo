@@ -1,4 +1,4 @@
-# Premier Souffle
+# Altissimo
 
 Application web (PWA) pour débuter le saxophone alto, conçue pour l'iPad.
 
